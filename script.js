@@ -175,3 +175,188 @@ document.querySelectorAll('.room-whatsapp').forEach(botao => {
     botao.rel = 'noopener noreferrer';
 
 });
+/* =========================================
+   FORMULÁRIO DE CONSULTA DE HOSPEDAGEM
+========================================= */
+
+const formReserva = document.getElementById('form-reserva');
+
+const checkin = document.getElementById('checkin');
+
+const checkout = document.getElementById('checkout');
+
+const hospedes = document.getElementById('hospedes');
+
+const tipoQuarto = document.getElementById('tipo-quarto');
+
+
+/* FORMATAÇÃO DE DATAS */
+
+function dataLocalISO(data) {
+    const ano = data.getFullYear();
+    const mes = String(data.getMonth() + 1).padStart(2, '0');
+    const dia = String(data.getDate()).padStart(2, '0');
+
+    return `${ano}-${mes}-${dia}`;
+}
+
+function formatarData(data) {
+    return data.split('-').reverse().join('/');
+}
+
+
+/* CONFIGURAÇÃO DO FORMULÁRIO */
+
+if (formReserva) {
+
+    // Impede a seleção de datas anteriores a hoje.
+
+    checkin.min = dataLocalISO(new Date());
+
+    function atualizarCheckout() {
+
+        const dataEntrada = checkin.value || checkin.min;
+
+        const dataMinima = new Date(`${dataEntrada}T12:00:00`);
+
+        dataMinima.setDate(dataMinima.getDate() + 1);
+
+        checkout.min = dataLocalISO(dataMinima);
+
+        if (checkout.value && checkout.value < checkout.min) {
+            checkout.value = '';
+        }
+
+    }
+
+    checkin.addEventListener('change', atualizarCheckout);
+
+    atualizarCheckout();
+
+
+    /* VALIDAÇÃO DA CAPACIDADE DOS QUARTOS */
+
+    function validarCapacidade() {
+
+        if (
+            tipoQuarto.value === 'Quarto de casal' &&
+            Number(hospedes.value) > 2
+        ) {
+
+            tipoQuarto.setCustomValidity(
+                'O quarto de casal comporta até 2 pessoas. Selecione outra acomodação.'
+            );
+
+        } else {
+
+            tipoQuarto.setCustomValidity('');
+
+        }
+
+    }
+
+    hospedes.addEventListener('change', validarCapacidade);
+
+    tipoQuarto.addEventListener('change', validarCapacidade);
+
+
+    /* ENVIAR CONSULTA PARA O WHATSAPP */
+
+    formReserva.addEventListener('submit', evento => {
+
+        evento.preventDefault();
+
+        validarCapacidade();
+
+        if (!formReserva.reportValidity()) {
+            return;
+        }
+
+        const dados = new FormData(formReserva);
+
+        const nome = dados.get('nome').trim();
+
+        const entrada = dados.get('checkin');
+
+        const saida = dados.get('checkout');
+
+        const quantidade = dados.get('hospedes');
+
+        const quarto = dados.get('quarto');
+
+        const observacoes =
+            dados.get('observacoes').trim() || 'Nenhuma';
+
+
+        /* VALIDAR NOME */
+
+        if (!nome) {
+
+            alert('Por favor, informe seu nome completo.');
+
+            document.getElementById('nome-reserva').focus();
+
+            return;
+
+        }
+
+
+        /* VALIDAR DATAS */
+
+        if (entrada < dataLocalISO(new Date())) {
+
+            alert('A data de entrada não pode estar no passado.');
+
+            return;
+
+        }
+
+        if (saida <= entrada) {
+
+            alert('A data de saída deve ser posterior à data de entrada.');
+
+            return;
+
+        }
+
+
+        /* CALCULAR QUANTIDADE DE DIÁRIAS */
+
+        const dataInicial = new Date(`${entrada}T00:00:00Z`);
+
+        const dataFinal = new Date(`${saida}T00:00:00Z`);
+
+        const diarias = Math.round(
+            (dataFinal - dataInicial) / 86400000
+        );
+
+
+        /* MONTAR MENSAGEM */
+
+        const mensagemReserva = [
+            'Olá! Gostaria de consultar uma hospedagem no Point do Rio Vermelho.',
+            '',
+            '*CONSULTA DE HOSPEDAGEM*',
+            '',
+            `*Nome:* ${nome}`,
+            `*Check-in:* ${formatarData(entrada)}`,
+            `*Check-out:* ${formatarData(saida)}`,
+            `*Quantidade de diárias:* ${diarias}`,
+            `*Hóspedes:* ${quantidade}`,
+            `*Tipo de quarto:* ${quarto}`,
+            `*Observações:* ${observacoes}`,
+            '',
+            'Gostaria de saber os valores e a disponibilidade. Obrigado!'
+        ].join('\n');
+
+
+        /* ABRIR WHATSAPP */
+
+        const urlReserva =
+            `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(mensagemReserva)}`;
+
+        window.location.href = urlReserva;
+
+    });
+
+}
