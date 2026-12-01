@@ -156,3 +156,22 @@ lightbox.addEventListener('close', () => {
     if (legendaLightbox) legendaLightbox.textContent = '';
     if (ultimoBotao) ultimoBotao.focus();
 });
+/* =========================================
+   CONSULTA DE DISPONIBILIDADE DOS QUARTOS
+========================================= */
+
+document.querySelectorAll('.room-whatsapp').forEach(botao => {
+
+    const quarto = botao.dataset.quarto;
+
+    const mensagemQuarto =
+        `Olá! Gostaria de consultar a disponibilidade e os valores do ${quarto} do Point do Rio Vermelho.`;
+
+    botao.href =
+        `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(mensagemQuarto)}`;
+
+    botao.target = '_blank';
+
+    botao.rel = 'noopener noreferrer';
+
+});

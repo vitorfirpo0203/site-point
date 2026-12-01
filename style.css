@@ -1249,3 +1249,838 @@ body.lightbox-open { overflow: hidden; }
         transform: none;
     }
 }
+/* =========================================
+   SEÇÃO DE LOCALIZAÇÃO
+========================================= */
+
+.location-section {
+    background: #ffffff;
+    padding: 110px 0;
+}
+
+.location-grid {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    align-items: stretch;
+    gap: 35px;
+}
+
+.location-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(25px, 4vw, 50px);
+    background: #fffbf2;
+    border: 1px solid #eee6da;
+    border-radius: 24px;
+    box-shadow: 0 15px 45px rgba(40, 24, 12, .08);
+}
+
+.location-label {
+    display: inline-block;
+    color: var(--red);
+    font-size: .85rem;
+    font-weight: 800;
+    letter-spacing: .12em;
+    margin-bottom: 20px;
+}
+
+.location-info h3 {
+    font-size: clamp(2rem, 3vw, 3rem);
+    line-height: 1.15;
+    letter-spacing: -.04em;
+    margin-bottom: 25px;
+}
+
+.location-info p {
+    font-size: 1.05rem;
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.location-info address {
+    font-style: normal;
+    font-size: 1.05rem;
+    line-height: 1.9;
+    border-left: 4px solid var(--yellow);
+    padding-left: 18px;
+    margin-bottom: 25px;
+}
+
+
+/* BOTÕES DE NAVEGAÇÃO */
+
+.location-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.gps-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 18px 20px;
+    border-radius: 12px;
+    font-weight: 750;
+    font-size: 1rem;
+    transition: transform .3s ease,
+                background .3s ease,
+                box-shadow .3s ease;
+}
+
+.gps-button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, .12);
+}
+
+.google-maps {
+    background: #1a73e8;
+    color: #ffffff;
+}
+
+.google-maps:hover {
+    background: #1558b5;
+}
+
+.waze {
+    background: #33ccff;
+    color: #102c3a;
+}
+
+.waze:hover {
+    background: #25b8e8;
+}
+
+
+/* MAPA INTERATIVO */
+
+.location-map {
+    min-height: 550px;
+    overflow: hidden;
+    border-radius: 24px;
+    border: 6px solid #ffffff;
+    box-shadow: 0 15px 45px rgba(40, 24, 12, .12);
+}
+
+.location-map iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 550px;
+    border: none;
+}
+
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 850px) {
+
+    .location-section {
+        padding: 70px 0;
+    }
+
+    .location-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .location-info {
+        padding: 30px 25px;
+    }
+
+    .location-map,
+    .location-map iframe {
+        min-height: 400px;
+    }
+
+    .gps-button {
+        font-size: .95rem;
+    }
+}
+@media (max-width: 740px) {
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+}
+/* =========================================
+   TIPOS DE ACOMODAÇÕES
+========================================= */
+
+.rooms-section {
+    padding: 110px 0;
+    background: #f7f3eb;
+}
+
+.rooms-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 35px;
+    max-width: 1150px;
+    margin: 0 auto;
+}
+
+.room-card {
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 15px 45px rgba(40, 24, 12, .08);
+    transition: transform .35s ease,
+                box-shadow .35s ease;
+}
+
+.room-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 25px 50px rgba(40, 24, 12, .15);
+}
+
+
+/* IMAGENS DOS QUARTOS */
+
+.room-image {
+    position: relative;
+    overflow: hidden;
+}
+
+.room-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    transition: transform .6s ease;
+}
+
+.room-card:hover .room-image img {
+    transform: scale(1.05);
+}
+
+.room-capacity {
+    position: absolute;
+    top: 18px;
+    left: 18px;
+    padding: 9px 18px;
+    background: var(--yellow);
+    color: var(--dark);
+    border-radius: 50px;
+    font-size: .85rem;
+    font-weight: 800;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, .12);
+    pointer-events: none;
+}
+
+
+/* CONTEÚDO DOS CARDS */
+
+.room-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 35px;
+}
+
+.room-category {
+    color: var(--red);
+    font-size: .75rem;
+    font-weight: 800;
+    letter-spacing: .15em;
+    margin-bottom: 12px;
+}
+
+.room-content h3 {
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -.04em;
+    margin-bottom: 18px;
+}
+
+.room-content p {
+    color: var(--muted);
+    font-size: 1.05rem;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+
+/* CARACTERÍSTICAS DOS QUARTOS */
+
+.room-features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-block: 25px;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 25px;
+}
+
+.room-features span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #f7f3eb;
+    color: var(--dark);
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: .9rem;
+    font-weight: 600;
+}
+
+
+/* RODAPÉ DOS CARDS */
+
+.room-footer {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.room-price {
+    color: var(--muted);
+    font-size: .95rem;
+    font-weight: 600;
+}
+
+.room-whatsapp {
+    width: 100%;
+    background: #25d366;
+    color: #12351f;
+    font-size: 1rem;
+    font-weight: 800;
+    padding: 18px 20px;
+    border-radius: 12px;
+}
+
+.room-whatsapp:hover {
+    background: #1fba59;
+    color: #12351f;
+    box-shadow: 0 12px 30px rgba(37, 211, 102, .22);
+}
+
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 850px) {
+
+    .rooms-section {
+        padding: 70px 0;
+    }
+
+    .rooms-grid {
+        grid-template-columns: 1fr;
+        max-width: 600px;
+        gap: 30px;
+    }
+
+    .room-content {
+        padding: 28px;
+    }
+
+    .room-image img {
+        aspect-ratio: 4 / 3;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .room-content {
+        padding: 24px;
+    }
+
+    .room-features {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .room-whatsapp {
+        font-size: .95rem;
+        padding: 16px 12px;
+    }
+
+}
+/* =========================================
+   WHATSAPP FLUTUANTE
+========================================= */
+
+.whatsapp-float {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    z-index: 9999;
+
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    text-decoration: none;
+    cursor: pointer;
+
+    /* Remove o estilo do botão convencional */
+    background: transparent;
+    padding: 0;
+    border: none;
+    box-shadow: none;
+    width: auto;
+    max-width: none;
+    border-radius: 0;
+}
+
+.whatsapp-float:hover {
+    background: transparent;
+    box-shadow: none;
+    transform: none;
+}
+
+
+/* BOTÃO CIRCULAR */
+
+.whatsapp-circle {
+    position: relative;
+
+    width: 65px;
+    height: 65px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #25d366;
+    color: #ffffff;
+    border-radius: 50%;
+
+    box-shadow: 0 8px 30px rgba(37, 211, 102, .45);
+
+    transition: transform .3s ease,
+                background .3s ease;
+
+    animation: whatsapp-pulse 2.5s infinite;
+}
+
+.whatsapp-circle svg {
+    width: 34px;
+    height: 34px;
+}
+
+.whatsapp-float:hover .whatsapp-circle {
+    background: #1fb455;
+    transform: scale(1.1);
+}
+
+
+/* CAIXINHA DE MENSAGEM */
+
+.whatsapp-tooltip {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+
+    background: #ffffff;
+    color: var(--dark);
+
+    padding: 14px 20px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+
+    box-shadow: 0 8px 30px rgba(0, 0, 0, .12);
+
+    transition: transform .3s ease;
+}
+
+.whatsapp-tooltip strong {
+    font-size: .85rem;
+    font-weight: 700;
+}
+
+.whatsapp-tooltip small {
+    font-size: .75rem;
+    color: var(--muted);
+    font-weight: 500;
+}
+
+.whatsapp-tooltip::after {
+    content: '';
+    position: absolute;
+    right: -7px;
+    top: 50%;
+
+    width: 12px;
+    height: 12px;
+
+    background: #ffffff;
+
+    border-top: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+
+    transform: translateY(-50%) rotate(45deg);
+}
+
+.whatsapp-float:hover .whatsapp-tooltip {
+    transform: translateX(-5px);
+}
+
+
+/* ANIMAÇÃO PULSANTE */
+
+@keyframes whatsapp-pulse {
+
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(37, 211, 102, .4),
+                    0 8px 25px rgba(0, 0, 0, .15);
+    }
+
+    50% {
+        box-shadow: 0 0 0 12px rgba(37, 211, 102, 0),
+                    0 8px 25px rgba(0, 0, 0, .15);
+    }
+
+}
+
+
+/* RESPONSIVIDADE — CELULARES */
+
+@media (max-width: 740px) {
+
+    .whatsapp-float {
+        bottom: 20px;
+        right: 20px;
+    }
+
+    .whatsapp-circle {
+        width: 58px;
+        height: 58px;
+    }
+
+    .whatsapp-circle svg {
+        width: 30px;
+        height: 30px;
+    }
+
+    .whatsapp-tooltip {
+        display: none;
+    }
+
+}
+
+
+/* ACESSIBILIDADE */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .whatsapp-circle {
+        animation: none;
+    }
+
+}
+/* REDIMENSIONAMENTO DA SEÇÃO DE CONTATO */
+
+.contato-centralizado {
+    min-height: auto;
+    padding: 50px 30px;
+}
+
+.contact-logo {
+    width: 90px;
+    height: 90px;
+    margin-bottom: 20px;
+}
+
+.contato-centralizado .eyebrow {
+    margin-bottom: 15px;
+}
+
+.contato-centralizado h2 {
+    font-size: clamp(2rem, 4vw, 3.8rem);
+    margin-bottom: 20px;
+}
+
+.contato-centralizado .btn-whatsapp {
+    padding: 16px 28px;
+}
+
+.contact-note {
+    margin-top: 18px;
+}
+
+/* CELULARES */
+
+@media (max-width: 740px) {
+    .contato-centralizado {
+        padding: 40px 20px;
+    }
+
+    .contact-logo {
+        width: 75px;
+        height: 75px;
+    }
+}
+/* =========================================
+   EXPLORE O RIO VERMELHO
+========================================= */
+
+.region-section {
+    padding: 110px 0;
+    background: var(--cream);
+}
+
+.region-section .section-heading h2 span {
+    color: var(--red);
+}
+
+.region-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+
+/* CARDS DA REGIÃO */
+
+.region-card {
+    position: relative;
+    border-radius: 24px;
+    overflow: hidden;
+    background: var(--dark);
+    box-shadow: var(--shadow);
+    transition: transform .4s ease,
+                box-shadow .4s ease;
+}
+
+.region-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg);
+}
+
+.region-card .photo-trigger {
+    position: relative;
+    width: 100%;
+    height: 380px;
+    overflow: hidden;
+    text-align: left;
+}
+
+.region-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .8s ease;
+}
+
+.region-card:hover img {
+    transform: scale(1.1);
+}
+
+
+/* DEGRADÊ SOBRE AS FOTOGRAFIAS */
+
+.region-card .photo-trigger::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        180deg,
+        rgba(0, 0, 0, .08) 0%,
+        rgba(0, 0, 0, .15) 35%,
+        rgba(0, 0, 0, .90) 100%
+    );
+
+    pointer-events: none;
+}
+
+
+/* TEXTOS SOBRE AS FOTOGRAFIAS */
+
+.region-overlay {
+    position: absolute;
+    z-index: 2;
+
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    padding: 28px;
+
+    color: #ffffff;
+    pointer-events: none;
+}
+
+.region-category {
+    display: inline-block;
+
+    background: var(--yellow);
+    color: var(--dark);
+
+    padding: 6px 12px;
+    border-radius: 6px;
+
+    font-size: .65rem;
+    font-weight: 800;
+    letter-spacing: .1em;
+
+    margin-bottom: 12px;
+}
+
+.region-overlay strong {
+    font-family: var(--font-heading);
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -.04em;
+
+    margin-bottom: 8px;
+}
+
+.region-description {
+    color: rgba(255, 255, 255, .90);
+    font-size: .9rem;
+    line-height: 1.6;
+}
+
+
+/* ÍCONE DE AMPLIAÇÃO */
+
+.region-zoom {
+    position: absolute;
+    z-index: 3;
+    top: 18px;
+    right: 18px;
+
+    width: 44px;
+    height: 44px;
+
+    display: grid;
+    place-items: center;
+
+    background: rgba(255, 255, 255, .20);
+    backdrop-filter: blur(10px);
+
+    border: 1px solid rgba(255, 255, 255, .35);
+    border-radius: 50%;
+
+    color: #ffffff;
+    font-size: 22px;
+
+    transition: all .3s ease;
+}
+
+.region-card:hover .region-zoom {
+    background: var(--yellow);
+    color: var(--dark);
+    transform: rotate(10deg);
+}
+
+
+/* CONVITE PARA HOSPEDAGEM */
+
+.region-cta {
+    margin-top: 50px;
+    padding: 50px 25px;
+
+    background: linear-gradient(
+        135deg,
+        var(--yellow),
+        var(--yellow-light)
+    );
+
+    border-radius: 24px;
+    text-align: center;
+}
+
+.region-cta h3 {
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    margin-bottom: 12px;
+}
+
+.region-cta p {
+    color: var(--dark);
+    font-size: 1.05rem;
+    margin-bottom: 25px;
+}
+
+.region-cta .btn {
+    padding: 16px 30px;
+    white-space: normal;
+}
+
+
+/* TABLETS */
+
+@media (max-width: 1000px) {
+
+    .region-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .region-card .photo-trigger {
+        height: 350px;
+    }
+
+}
+
+
+/* CELULARES */
+
+@media (max-width: 600px) {
+
+    .region-section {
+        padding: 65px 0;
+    }
+
+    .region-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .region-card .photo-trigger {
+        height: 320px;
+    }
+
+    .region-overlay {
+        padding: 22px;
+    }
+
+    .region-cta {
+        margin-top: 30px;
+        padding: 35px 20px;
+    }
+
+    .region-cta .btn {
+        width: 100%;
+    }
+
+}
+
+
+/* ACESSIBILIDADE */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .region-card,
+    .region-card img,
+    .region-zoom {
+        transition: none;
+    }
+
+}
+
+}
