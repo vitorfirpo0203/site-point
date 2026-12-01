@@ -1,0 +1,8 @@
+POINT DO RIO VERMELHO — SITE
+
+1. Abra index.html no navegador ou use Live Server no VS Code.
+2. Em script.js, configure WHATSAPP com o DDI, DDD e número reais, apenas dígitos. Configure TELEFONE_EXIBICAO se desejar uma versão formatada.
+3. Adicione suas fotografias à pasta img/ e substitua os src dos SVG em index.html. Atualize também os textos alt. Os SVG são marcadores de posição, não fotos reais. Ajuste os títulos da galeria às áreas existentes no hostel.
+4. Publique a pasta inteira em uma hospedagem estática.
+
+O formulário não usa banco de dados nem servidor: abre o WhatsApp com uma mensagem pronta. O visitante precisa clicar em Enviar no WhatsApp para que o hostel receba os dados. O site não armazena os dados preenchidos. Para receber contatos sem depender do WhatsApp do visitante, implemente um serviço de formulários ou um backend com armazenamento seguro e aviso de privacidade adequado.
