@@ -51,7 +51,7 @@
 
     <main id="inicio">
 
-        <!-- APRESENTAÇÃO -->
+        <!-- APRESENTAÇÃO / HERO -->
         <section class="hero">
             <div class="hero-bg" aria-hidden="true">
                 <div class="blob blob-1"></div>
@@ -61,6 +61,47 @@
 
             <div class="container hero-grid">
 
+                <!-- IMAGEM NA ESQUERDA -->
+                <div class="hero-visual">
+                    <div class="hero-image-frame">
+                        <div class="frame-accent frame-accent-1" aria-hidden="true"></div>
+                        <div class="frame-accent frame-accent-2" aria-hidden="true"></div>
+
+                        <button class="photo-trigger hero-image-button"
+                            type="button"
+                            aria-label="Ampliar foto da acomodação">
+                            <img class="hero-photo"
+                                src="img/imagem.png" 
+                                alt="Acomodação do Point do Rio Vermelho"
+                                width="900" height="700"
+                                fetchpriority="high">
+                            <span class="zoom-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24">
+                                    <circle cx="10.5" cy="10.5" r="6.5"/>
+                                    <path d="m16 16 5 5"/>
+                                    <path d="M10.5 7.5v6M7.5 10.5h6"/>
+                                </svg>
+                            </span>
+                        </button>
+
+                        <!-- CARD FLUTUANTE CENTRALIZADO -->
+                        <div class="hero-floating-card">
+                            <div class="floating-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 21s-7-5.5-7-12a7 7 0 0 1 14 0c0 6.5-7 12-7 12Z"/>
+                                    <circle cx="12" cy="9" r="2.5"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <strong>Rio Vermelho</strong>
+                                <small>Salvador · Bahia</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TEXTO NA DIREITA -->
                 <div class="hero-content">
                     <span class="location">
                         <span class="location-dot"></span>
@@ -102,43 +143,6 @@
                     </div>
                 </div>
 
-                <div class="hero-visual">
-                    <div class="hero-image-frame">
-                        <div class="frame-accent frame-accent-1" aria-hidden="true"></div>
-                        <div class="frame-accent frame-accent-2" aria-hidden="true"></div>
-
-                        <button class="photo-trigger hero-image-button"
-                            type="button"
-                            aria-label="Ampliar foto da acomodação">
-                            <img class="hero-photo"
-                                src="img/imagem.png"
-                                alt="Acomodação do Point do Rio Vermelho"
-                                width="900" height="700"
-                                fetchpriority="high">
-                            <span class="zoom-icon" aria-hidden="true">
-                                <svg viewBox="0 0 24 24">
-                                    <circle cx="10.5" cy="10.5" r="6.5"/>
-                                    <path d="m16 16 5 5"/>
-                                    <path d="M10.5 7.5v6M7.5 10.5h6"/>
-                                </svg>
-                            </span>
-                        </button>
-
-                        <div class="hero-floating-card">
-                            <div class="floating-icon" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M12 21s-7-5.5-7-12a7 7 0 0 1 14 0c0 6.5-7 12-7 12Z"/>
-                                    <circle cx="12" cy="9" r="2.5"/>
-                                </svg>
-                            </div>
-                            <div>
-                                <strong>Rio Vermelho</strong>
-                                <small>Salvador · Bahia</small>
-                            </div>
-                        </div>
-                    </div>
-                </div>
             </div>
         </section>
 
@@ -155,8 +159,7 @@
                         </svg>
                     </div>
                     <h3>Localização privilegiada</h3>
-                    <p>No coração do Rio Vermelho, pertinho da praia e do Largo da Mariquita.
-</p>
+                    <p>No coração do Rio Vermelho, pertinho da praia e do Largo da Mariquita.</p>
                 </article>
 
                 <article class="highlight" data-reveal>
@@ -224,7 +227,7 @@
                                 <span class="card-number">01</span>
                                 <h3>Quartos</h3>
                             </div>
-                            <p>Conheça nossas acomodações e o conforto que preparamos para você. </p>
+                            <p>Conheça nossas acomodações e o conforto que preparamos para você.</p>
                         </figcaption>
                     </figure>
 
@@ -306,10 +309,10 @@
 
                 <h2>Vamos planejar <span>sua estadia?</span></h2>
 
-                <!-- Substitua 5571XXXXXXXXX pelo seu número -->
+                <!-- O número do WhatsApp é configurado no script.js -->
 
                 <a class="btn btn-whatsapp"
-                    href="https://wa.me/5571XXXXXXXXX?text=Olá!%20Gostaria%20de%20informações%20sobre%20as%20acomodações."
+                    href="https://wa.me/5571996364297?text=Olá!%20Gostaria%20de%20informações%20sobre%20as%20acomodações."
                     target="_blank"
                     rel="noopener noreferrer">
 
