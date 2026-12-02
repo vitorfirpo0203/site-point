@@ -2598,4 +2598,14 @@ body.lightbox-open { overflow: hidden; }
     }
 
 }
+.breakfast-icon {
+    background: #ffe5e5;
+    color: #b70c12;
+    border-radius: 18px;
+}
+
+.breakfast-icon svg {
+    width: 40px;
+    height: 40px;
+}
 }

@@ -2,7 +2,7 @@
    CONFIGURAÇÃO DO WHATSAPP
 ========================================= */
 
-const WHATSAPP = '5571996364297';
+const WHATSAPP = '5571999393559';
 
 const mensagem = 'Olá! Gostaria de informações sobre as acomodações do Point do Rio Vermelho.';
 
