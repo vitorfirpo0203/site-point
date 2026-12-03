@@ -2608,4 +2608,71 @@ body.lightbox-open { overflow: hidden; }
     width: 40px;
     height: 40px;
 }
+
+/* =========================================
+   AJUSTES DE LAYOUT E PREÇOS DOS QUARTOS
+========================================= */
+
+#quartos .rooms-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    max-width: 1200px;
+}
+
+#quartos .room-content {
+    padding: 26px;
+}
+
+#quartos .room-content h3 {
+    font-size: clamp(1.4rem, 2.2vw, 2rem);
+    margin-bottom: 12px;
+}
+
+#quartos .room-rate {
+    color: var(--red, #b70c12);
+    font-size: 1.9rem;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 18px;
+}
+
+#quartos .room-features {
+    margin-top: auto;
+    margin-bottom: 0;
+}
+
+#quartos .room-photo-placeholder {
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 10;
+    background: var(--cream-2, #fdf6e8);
+    color: var(--muted, #756c65);
+}
+
+#quartos .room-placeholder-content {
+    display: grid;
+    justify-items: center;
+    gap: 8px;
+    font-size: .9rem;
+}
+
+#quartos .room-placeholder-content svg {
+    width: 38px;
+    height: 38px;
+}
+
+@media (max-width: 900px) {
+    #quartos .rooms-grid {
+        grid-template-columns: 1fr;
+        max-width: 600px;
+        margin-inline: auto;
+    }
+}
+
+@media (max-width: 850px) {
+    #quartos .room-photo-placeholder {
+        aspect-ratio: 4 / 3;
+    }
 }

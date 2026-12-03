@@ -352,11 +352,31 @@ if (formReserva) {
 
         /* ABRIR WHATSAPP */
 
-        const urlReserva =
-            `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(mensagemReserva)}`;
+      
+/* ABRIR WHATSAPP E REGISTRAR CONVERSÃO */
 
-        window.location.href = urlReserva;
+const urlReserva =
+    `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(mensagemReserva)}`;
 
-    });
+let redirecionado = false;
+
+function abrirWhatsApp() {
+    if (redirecionado) return;
+    redirecionado = true;
+    window.location.href = urlReserva;
+}
+
+// Garante a abertura do WhatsApp mesmo se a tag falhar.
+setTimeout(abrirWhatsApp, 1500);
+
+// Evento para o Google Tag Manager.
+window.dataLayer = window.dataLayer || [];
+
+window.dataLayer.push({
+    event: 'whatsapp_conversion',
+    eventCallback: abrirWhatsApp,
+    eventTimeout: 1000
+});
+   });
 
 }

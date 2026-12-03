@@ -2,6 +2,12 @@
 <html lang="pt-BR">
 
 <head>
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5B7G82VW"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
@@ -21,6 +27,7 @@
     <link rel="stylesheet" href="style.css">
 
     <script src="script.js" defer></script>
+
 </head>
 
 <body>
@@ -448,6 +455,8 @@
 
                     <h3>Quarto de casal</h3>
 
+                    <div class="room-rate">R$ 190,00</div>
+
                     <p>
                         Ideal para casais que desejam aproveitar
                         sua estadia em Salvador e conhecer
@@ -463,6 +472,50 @@
                     </div>
 
                  
+
+                </div>
+
+            </article>
+
+
+            <!-- QUARTO PARA 3 PESSOAS -->
+
+            <article class="room-card">
+
+                <div class="room-image">
+                    <button class="photo-trigger"
+                            type="button"
+                            aria-label="Ampliar foto do quarto para 3 pessoas">
+                        <img src="img/imagem12.jpeg"
+                             alt="Quarto para 3 pessoas"
+                             loading="lazy">
+                        <span class="zoom-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24">
+                                <circle cx="10.5" cy="10.5" r="6.5"/>
+                                <path d="m16 16 5 5"/>
+                                <path d="M10.5 7.5v6M7.5 10.5h6"/>
+                            </svg>
+                        </span>
+                    </button>
+                    <span class="room-capacity">Até 3 pessoas</span>
+                </div>
+
+                <div class="room-content">
+
+                    <span class="room-category">ACOMODAÇÃO PARA TRÊS PESSOAS</span>
+
+                    <h3>Quarto para 3 pessoas</h3>
+
+                    <div class="room-rate">R$ 350,00</div>
+
+                    <p>
+                        Ideal para pequenos grupos e famílias que desejam
+                        aproveitar juntos sua estadia no Rio Vermelho.
+                    </p>
+
+                    <div class="room-features">
+                        <span>👥 Até 3 hóspedes</span>
+                    </div>
 
                 </div>
 
@@ -506,6 +559,8 @@
                     </span>
 
                     <h3>Quarto para 5 pessoas</h3>
+
+                    <div class="room-rate">R$ 600,00</div>
 
                     <p>
                         Uma opção para famílias e grupos de amigos
@@ -931,7 +986,8 @@
     </div>
 
 </details>
-   
+
+    </div>
 
 </section>
 
@@ -1014,7 +1070,6 @@
                     title="Localização do Point do Rio Vermelho"
                     width="100%"
                     height="500"
-                    style="border:0;"
                     loading="lazy"
                     referrerpolicy="no-referrer-when-downgrade"
                     allowfullscreen>
@@ -1032,197 +1087,34 @@
 
 <section id="contato" class="contact-section">
 
-    <div class="contact-decoration decoration-one"
-         aria-hidden="true"></div>
-
-    <div class="contact-decoration decoration-two"
-         aria-hidden="true"></div>
+    <div class="contact-decoration decoration-one" aria-hidden="true"></div>
+    <div class="contact-decoration decoration-two" aria-hidden="true"></div>
 
     <div class="container contato-centralizado">
 
-        <img class="contact-logo"
-             src="img/logo.webp"
-             alt="Point do Rio Vermelho"
-             width="120"
-             height="120"
-             loading="lazy">
+        <img class="contact-logo" src="img/logo.webp"
+             alt="Point do Rio Vermelho" width="120" height="120" loading="lazy">
 
-        <span class="eyebrow">
-            Fale com a gente
-        </span>
+        <span class="eyebrow">Fale com a gente</span>
 
-        <h2>
-            Vamos planejar
-            <span>sua estadia?</span>
-        </h2>
+        <h2>Vamos planejar <span>sua estadia?</span></h2>
 
-        <p>
-            Preencha os dados abaixo e consulte nossa
-            disponibilidade diretamente pelo WhatsApp.
-        </p>
+        <p>Entre em contato pelo WhatsApp para consultar valores e disponibilidade.</p>
 
-        <!-- FORMULÁRIO -->
-
-        <form id="form-reserva" class="reserva-form">
-
-            <div class="reserva-heading">
-                <h3>Consulte sua hospedagem</h3>
-
-                <p>
-                    Informe os dados da sua próxima viagem.
-                </p>
-            </div>
-
-            <div class="form-group">
-
-                <label for="nome-reserva">
-                    Nome completo
-                </label>
-
-                <input
-                    type="text"
-                    id="nome-reserva"
-                    name="nome"
-                    placeholder="Digite seu nome completo"
-                    autocomplete="name"
-                    required>
-
-            </div>
-
-            <div class="reserva-grid">
-
-                <div class="form-group">
-
-                    <label for="checkin">
-                        Data de entrada
-                    </label>
-
-                    <input
-                        type="date"
-                        id="checkin"
-                        name="checkin"
-                        required>
-
-                </div>
-
-                <div class="form-group">
-
-                    <label for="checkout">
-                        Data de saída
-                    </label>
-
-                    <input
-                        type="date"
-                        id="checkout"
-                        name="checkout"
-                        required>
-
-                </div>
-
-                <div class="form-group">
-
-                    <label for="hospedes">
-                        Quantidade de hóspedes
-                    </label>
-
-                    <select id="hospedes"
-                            name="hospedes"
-                            required>
-
-                        <option value="" disabled selected>
-                            Selecione
-                        </option>
-
-                        <option value="1">1 pessoa</option>
-                        <option value="2">2 pessoas</option>
-                        <option value="3">3 pessoas</option>
-                        <option value="4">4 pessoas</option>
-                        <option value="5">5 pessoas</option>
-
-                    </select>
-
-                </div>
-
-                <div class="form-group">
-
-                    <label for="tipo-quarto">
-                        Tipo de quarto
-                    </label>
-
-                    <select id="tipo-quarto"
-                            name="quarto"
-                            required>
-
-                        <option value="" disabled selected>
-                            Selecione
-                        </option>
-
-                        <option value="Quarto de casal">
-                            Quarto de casal
-                        </option>
-
-                        <option value="Quarto para 5 pessoas">
-                            Quarto para 5 pessoas
-                        </option>
-
-                        <option value="Ainda não decidi">
-                            Ainda não decidi
-                        </option>
-
-                    </select>
-
-                </div>
-
-            </div>
-
-            <div class="form-group">
-
-                <label for="observacoes">
-                    Observações (opcional)
-                </label>
-
-                <textarea
-                    id="observacoes"
-                    name="observacoes"
-                    rows="4"
-                    placeholder="Deseja informar algo sobre sua hospedagem?"></textarea>
-
-            </div>
-
-            <button type="submit" class="reserva-submit">
-
-                <svg viewBox="0 0 24 24"
-                     fill="none"
-                     stroke="currentColor"
-                     stroke-width="1.8"
-                     stroke-linecap="round"
-                     stroke-linejoin="round"
-                     aria-hidden="true">
-
-                    <path d="M20.5 11.5a8.5 8.5 0 0 1-12.8 7.3L3 20l1.2-4.7A8.5 8.5 0 1 1 20.5 11.5Z"/>
-
-                    <path d="M8.2 7.8c-.7.5-.5 2.8 1.6 5s4.5 2.9 5.2 2.1l1-1.2-2.4-1.4-1 1a7.2 7.2 0 0 1-3-3l.8-1-1.3-2.2Z"/>
-
-                </svg>
-
-                Consultar pelo WhatsApp
-
-            </button>
-
-            <small class="reserva-aviso">
-                Consulta sem compromisso.
-                A reserva está sujeita à disponibilidade.
-                Os dados serão encaminhados pelo WhatsApp.
-            </small>
-
-        </form>
+        <a class="btn btn-whatsapp"
+           href="https://wa.me/5571999393559?text=Ol%C3%A1%21%20Gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20as%20acomoda%C3%A7%C3%B5es."
+           target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20.5 11.5a8.5 8.5 0 0 1-12.8 7.3L3 20l1.2-4.7A8.5 8.5 0 1 1 20.5 11.5Z"/>
+                <path d="M8.2 7.8c-.7.5-.5 2.8 1.6 5s4.5 2.9 5.2 2.1l1-1.2-2.4-1.4-1 1a7.2 7.2 0 0 1-3-3l.8-1-1.3-2.2Z"/>
+            </svg>
+            Conversar no WhatsApp
+        </a>
 
         <div class="contact-note">
-
             <span class="status-dot"></span>
-
             Contato direto com nossa equipe
-
         </div>
 
     </div>
